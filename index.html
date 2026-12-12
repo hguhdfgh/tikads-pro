@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" data-viewport-mode="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Guide Complet du Blanchiment Dentaire Américain — Dr. Nesrine Mousar · CERISNOW</title>
+  <meta name="description" content="Manuel clinique interactif du blanchiment dentaire américain par le Dr. Nesrine Mousar (Dr. Cerine) avec protocole complet, simulateurs interactifs et découverte CERISNOW White Pro." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F6B7A'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23D8B571' stroke-width='2.5'/%3E%3Cpath d='M32 12l4.5 14.5L51 31l-14.5 4.5L32 50l-4.5-14.5L13 31l14.5-4.5z' fill='%23FAF7F2'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/ebook.css" />
+</head>
+<body>
+  <!-- Subtle floating dental silhouettes background canvas -->
+  <canvas id="dental-particles-canvas" aria-hidden="true"></canvas>
+
+  <div class="ebook-app" id="ebook-app">
+    <!-- Top Editorial Reading Toolbar -->
+    <header class="ebook-topbar" role="banner">
+      <div class="topbar-left">
+        <button type="button" class="tool-btn" id="btn-toc" aria-label="Ouvrir le sommaire" aria-expanded="false" aria-controls="toc-drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h10" />
+          </svg>
+          <span class="btn-label">Sommaire</span>
+        </button>
+
+        <div class="topbar-brand">
+          <span class="brand-monogram" aria-hidden="true">N</span>
+          <div class="brand-meta">
+            <span class="brand-title">Dr. Nesrine Mousar</span>
+            <span class="brand-subtitle">Manuel Clinique · CERISNOW</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual-Dimension Format Preview Switcher -->
+      <div class="viewport-switcher" role="group" aria-label="Format d'affichage du livre">
+        <button type="button" class="vp-btn is-active" data-vp-mode="auto" title="Adaptation automatique à votre écran">Auto</button>
+        <button type="button" class="vp-btn" data-vp-mode="desktop" title="Vue livre ouvert double page (Bureau)">Bureau</button>
+        <button type="button" class="vp-btn" data-vp-mode="tablet" title="Aperçu format Tablette">Tablette</button>
+        <button type="button" class="vp-btn" data-vp-mode="mobile" title="Aperçu format Mobile">Mobile</button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="tool-btn" id="btn-mascot-sheet" title="Voir la fiche personnage Mascotte du Dr. Nesrine" aria-label="Fiche personnage Mascotte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          <span class="btn-label">Mascotte</span>
+        </button>
+
+        <button type="button" class="tool-btn tool-btn-icon" id="btn-bookmark" title="Marquer cette page" aria-label="Marquer cette page" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 4h12a1 1 0 0 1 1 1v16l-7-4-7 4V5a1 1 0 0 1 1-1z" />
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn tool-btn-icon is-active" id="btn-particles" title="Activer ou masquer les particules dentaires d'arrière-plan" aria-label="Particules dentaires" aria-pressed="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" />
+            <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" />
+          </svg>
+        </button>
+
+        <button type="button" class="tool-btn tool-btn-icon" id="btn-theme" title="Basculer entre le mode Papier Ivoire et le mode Lecture Nuit" aria-label="Mode lecture nuit" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+        </button>
+
+        <div class="folio-counter" id="folio-counter" aria-live="polite">
+          <span id="folio-current">01</span>
+          <span class="folio-sep">/</span>
+          <span id="folio-total">13</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Open-Book Sliding Stage -->
+    <main class="ebook-stage-wrap" role="main">
+      <div class="ebook-stage-frame" id="ebook-stage-frame">
+        <div class="ebook-viewport" id="ebook-viewport">
+          <div class="ebook-track" id="ebook-track" aria-live="polite">
+            <!-- 13 interactive e-book slides rendered dynamically from window.EBOOK_CONTENT -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Chapter Scrubber & Prev/Next Controls -->
+    <footer class="ebook-bottombar" role="contentinfo">
+      <button type="button" class="nav-slide-btn" id="btn-prev" aria-label="Page précédente">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+        <span class="nav-txt">Précédent</span>
+      </button>
+
+      <div class="progress-rail-wrap">
+        <div class="chapter-dots" id="chapter-dots" role="tablist" aria-label="Navigation par chapitre"></div>
+        <div class="chapter-current-label" id="chapter-current-label">01 · Couverture</div>
+      </div>
+
+      <button type="button" class="nav-slide-btn" id="btn-next" aria-label="Page suivante">
+        <span class="nav-txt">Suivant</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </footer>
+  </div>
+
+  <!-- Shared Backdrop for Drawers & Modals -->
+  <div class="overlay-backdrop" id="overlay-backdrop" aria-hidden="true"></div>
+
+  <!-- Slide-out Table of Contents Drawer -->
+  <aside class="toc-drawer" id="toc-drawer" aria-label="Sommaire du livre" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="chapter-kicker">Table des matières</span>
+        <h2>Sommaire</h2>
+      </div>
+      <button type="button" class="tool-btn tool-btn-icon" id="btn-close-toc" aria-label="Fermer le sommaire">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-list" id="toc-drawer-list"></nav>
+  </aside>
+
+  <!-- Dr. Nesrine Cartoon Mascot Character Sheet Modal -->
+  <div class="modal-dialog" id="mascot-modal" role="dialog" aria-modal="true" aria-labelledby="mascot-modal-title" aria-hidden="true">
+    <div class="modal-panel">
+      <div class="drawer-header">
+        <div>
+          <span class="chapter-kicker">Illustration Officielle</span>
+          <h2 id="mascot-modal-title">Fiche Personnage · Dr. Nesrine</h2>
+        </div>
+        <button type="button" class="tool-btn tool-btn-icon" id="btn-close-mascot" aria-label="Fermer la fiche personnage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="mascot-modal-body">
+        <!-- Populated by reader.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Zero-CORS script loading: works identically via file:///index.html and http://localhost -->
+  <script src="data/ebook-content.js"></script>
+  <script src="scripts/particles.js"></script>
+  <script src="scripts/interactives.js"></script>
+  <script src="scripts/reader.js"></script>
+</body>
+</html>
